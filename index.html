@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Things I Like The Most</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:#080808;
+    color:#fff;
+}
+
+
+/* =========================
+   NAVIGATION
+========================= */
+
+nav{
+    position:fixed;
+    top:0;
+    left:0;
+
+    width:100%;
+    height:70px;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:0 8%;
+
+    background:rgba(8,8,8,.85);
+    backdrop-filter:blur(15px);
+
+    border-bottom:1px solid #222;
+
+    z-index:1000;
+}
+
+.logo{
+    color:#fff;
+    text-decoration:none;
+
+    font-size:18px;
+    font-weight:bold;
+    letter-spacing:2px;
+}
+
+.nav-links{
+    display:flex;
+    gap:30px;
+    list-style:none;
+}
+
+.nav-links a{
+    color:#777;
+    text-decoration:none;
+    font-size:14px;
+    transition:.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active{
+    color:#fff;
+}
+
+
+/* =========================
+   MAIN
+========================= */
+
+main{
+    padding-top:70px;
+}
+
+
+/* =========================
+   HOME
+========================= */
+
+.hero{
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+
+    padding:80px 8%;
+
+    position:relative;
+}
+
+.hero-content{
+    max-width:900px;
+}
+
+.hero h1{
+    font-size:clamp(45px,8vw,90px);
+
+    line-height:1;
+
+    letter-spacing:-4px;
+
+    margin-bottom:25px;
+}
+
+.hero h1 span{
+    color:#666;
+}
+
+.hero p{
+    max-width:600px;
+
+    margin:auto;
+
+    color:#888;
+
+    font-size:17px;
+
+    line-height:1.7;
+}
+
+
+/* =========================
+   SCROLL INDICATOR
+========================= */
+
+.scroll{
+    position:absolute;
+
+    bottom:30px;
+    left:50%;
+
+    transform:translateX(-50%);
+
+    color:#555;
+
+    font-size:11px;
+
+    letter-spacing:3px;
+
+    animation:float 2s infinite;
+}
+
+@keyframes float{
+
+    0%,100%{
+        transform:translate(-50%,0);
+    }
+
+    50%{
+        transform:translate(-50%,8px);
+    }
+
+}
+
+
+/* =========================
+   FAVORITES
+========================= */
+
+#favorite{
+    min-height:100vh;
+    padding:140px 8% 100px;
+}
+
+.container{
+    max-width:1100px;
+    margin:auto;
+}
+
+.section-header{
+    margin-bottom:60px;
+}
+
+.section-number{
+    color:#555;
+
+    font-size:12px;
+
+    letter-spacing:4px;
+
+    margin-bottom:15px;
+}
+
+.section-title{
+    font-size:clamp(35px,6vw,65px);
+
+    letter-spacing:-2px;
+}
+
+
+/* =========================
+   CARDS
+========================= */
+
+.cards{
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:20px;
+}
+
+.card{
+    position:relative;
+
+    overflow:hidden;
+
+    min-height:430px;
+
+    border:1px solid #222;
+
+    border-radius:18px;
+
+    background:#0d0d0d;
+
+    transition:.4s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+
+    border-color:#555;
+
+    box-shadow:
+        0 20px 60px rgba(0,0,0,.5);
+}
+
+
+/* CARD IMAGE */
+
+.card-image{
+    height:230px;
+    overflow:hidden;
+    background:#151515;
+}
+
+.card-image img{
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+
+    transition:.5s;
+}
+
+.card:hover .card-image img{
+    transform:scale(1.08);
+}
+
+
+/* CARD CONTENT */
+
+.card-content{
+    padding:25px;
+}
+
+.card-type{
+    color:#555;
+
+    font-size:11px;
+
+    letter-spacing:3px;
+
+    margin-bottom:10px;
+}
+
+.card h3{
+    font-size:25px;
+
+    margin-bottom:12px;
+}
+
+.card p{
+    color:#888;
+
+    font-size:14px;
+
+    line-height:1.7;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+    padding:30px 8%;
+
+    text-align:center;
+
+    color:#555;
+
+    font-size:13px;
+
+    border-top:1px solid #181818;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:800px){
+
+    nav{
+        padding:0 5%;
+    }
+
+    .nav-links{
+        gap:15px;
+    }
+
+    .nav-links a{
+        font-size:12px;
+    }
+
+    .hero{
+        min-height:85vh;
+        padding:70px 5%;
+    }
+
+    .hero h1{
+        letter-spacing:-3px;
+    }
+
+    #favorite{
+        padding:90px 5%;
+    }
+
+    .cards{
+        grid-template-columns:1fr;
+    }
+
+    .card{
+        min-height:400px;
+    }
+
+}
+
+@media(max-width:500px){
+
+    .logo{
+        font-size:15px;
+    }
+
+    .nav-links{
+        gap:10px;
+    }
+
+    .nav-links a{
+        font-size:11px;
+    }
+
+}
+
+
+/* Centered favorites divider */
+.favorite-divider{
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:20px;
+    margin-bottom:35px;
+}
+
+.favorite-divider span{
+    height:1px;
+    flex:1;
+    max-width:320px;
+    background:linear-gradient(
+        90deg,
+        transparent,
+        #444
+    );
+}
+
+.favorite-divider span:last-child{
+    background:linear-gradient(
+        90deg,
+        #444,
+        transparent
+    );
+}
+
+.divider-text{
+    color:#777;
+    font-size:13px;
+    font-weight:bold;
+    letter-spacing:5px;
+    white-space:nowrap;
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     NAVIGATION
+========================= -->
+
+<nav>
+
+    <a href="#home" class="logo">
+        AIREX.DEV
+    </a>
+
+    <ul class="nav-links">
+
+        <li>
+            <a href="#favorite" class="active">
+            
+            </a>
+        </li>
+
+    </ul>
+
+</nav>
+
+
+<!-- =========================
+     MAIN
+========================= -->
+
+<main>
+
+
+<!-- =========================
+     HOME
+========================= -->
+
+
+
+
+<!-- =========================
+     FAVORITES
+========================= -->
+
+<section id="favorite">
+
+    <div class="container">
+
+        <div class="section-header">
+
+            <div class="favorite-divider">
+                <span></span>
+                <div class="divider-text">Things I Like The Most</div>
+                <span></span>
+            </div>
+
+            <div class="section-number">
+                
+            </div>
+
+            <h2 class="section-title">
+                Favorites
+            </h2>
+
+        </div>
+
+
+        <div class="cards">
+
+
+            <!-- FOOD -->
+
+            <article class="card">
+
+                <div class="card-image">
+
+                    <img
+                        src="images/food.jpg"
+                    >
+
+                </div>
+
+                <div class="card-content">
+
+                    <div class="card-type">
+                        FOOD
+                    </div>
+
+                    <h3>
+                        Adobo
+                    </h3>
+
+                    <p>
+                        This is one of my favorite meals because it has a delicious taste and is very satisfying to eat.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            
+<!-- GAMING -->
+
+<article class="card">
+
+    <div class="card-image">
+
+        <img
+            src="images/gaming.jpg"
+            alt="Gaming"
+        >
+
+    </div>
+
+    <div class="card-content">
+
+        <div class="card-type">
+            COMPUTER
+        </div>
+
+        <h3>
+            Gaming
+        </h3>
+
+        <p>
+           I enjoy playing computer games as a way to relax, have fun, and challenge myself.
+        </p>
+
+    </div>
+
+</article>
+
+
+
+
+            <!-- HOBBY -->
+
+            <article class="card">
+
+                <div class="card-image">
+
+                    <img
+                        src="images/basketball.jpg"
+                        alt="Basketball"
+                    >
+
+                </div>
+
+                <div class="card-content">
+
+                    <div class="card-type">
+                        HOBBY
+                    </div>
+
+                    <h3>
+                        Basketball
+                    </h3>
+
+                    <p>
+                        I enjoy playing basketball because it is fun and helps me stay active.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+</main>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+    © 2026 AIREX TYRONNE O. CLEOFAS
+
+</footer>
+
+
+<script>
+
+/* =========================
+   ACTIVE NAVIGATION
+========================= */
+
+const sections =
+    document.querySelectorAll("section");
+
+const links =
+    document.querySelectorAll(".nav-links a");
+
+
+window.addEventListener("scroll", () => {
+
+    let current = "";
+
+    sections.forEach(section => {
+
+        const sectionTop =
+            section.offsetTop - 150;
+
+        if(window.scrollY >= sectionTop){
+
+            current =
+                section.getAttribute("id");
+
+        }
+
+    });
+
+
+    links.forEach(link => {
+
+        link.classList.remove("active");
+
+        if(
+            link.getAttribute("href")
+            === "#" + current
+        ){
+
+            link.classList.add("active");
+
+        }
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
